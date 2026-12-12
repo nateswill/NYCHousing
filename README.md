@@ -14,6 +14,8 @@ The initial phase establishes the foundational infrastructure for the complete c
 - Connects to NYC Open Data's Socrata API
 - Retrieves housing data from the PLUTO dataset (Primary Land Use Tax Lot Output)
 - Handles large-scale data extraction with pagination and type conversion
+- Retries transient API failures and streams records into a staging table
+- Replaces the published table only after a successful, non-empty load; invalid numeric values are logged and stored as null
 
 **2. Database Storage Layer**
 - Stores extracted data in a PostgreSQL database
